@@ -11,7 +11,7 @@ export const seo = {
   og: {
     title: "Vu Trung Kien Portfolio",
     type: "website",
-    url: "https://my-cv-theta.vercel.app/",
+    url: "https://kv-profolio.vercel.app/",
   },
 };
 
@@ -104,14 +104,15 @@ export const competitiveSites = {
 export const degrees = {
   degrees: [
     {
-      title: "FPTダナン 大学",
+      title: "FPT大学",
       subtitle: "ソフトウェアエンジニアリング 学士",
       logo_path: "fpt_logo.svg",
       alt_name: "FPT",
       duration: "10/2018 - 10/2022",
       descriptions: [
-        "⚡ 学位: 卒業",
-        "⚡ FPT大学サッカートーナメント 優勝 (チャンピオン)",
+        "⚡ 2022年10月にFPT大学を卒業し、ソフトウェアエンジニアリングの学士号を取得しました。ソフトウェア開発の基礎、アルゴリズム、データ構造、システム設計、Web開発について学びました。",
+        "⚡ 在学中は「ビデオゲームソサエティ」や「学生ITヘルプデスク」のメンバーとして積極的に活動し、チームワークや問題解決能力を培いました。",
+        "⚡ 学業以外ではスポーツにも力を入れ、FPT大学サッカートーナメントでチームを優勝（チャンピオン）に導きました。",
       ],
     },
   ],
@@ -264,8 +265,8 @@ export const experience = {
           extendedDetails: {
             features: [
               "SvelteKitとTiptapによる動的なリッチテキストコミュニケーションエンジン",
-              "バックエンドでのID除去による安全で匿名の意見・フィードバックループ",
-              "重要なお知らせのためのリアルタイムLINE WORKS一斉送信",
+              "バックエンドでのID除去による安全で匿名の意見(Opinion)・フィードバックループ",
+              "社内ポリシー検索のためのRAG (Retrieval-Augmented Generation) 搭載 AI チャットボットアシスタント",
               "Passport-JWTによるロールベースのアクセス制御（RBAC）",
               "XSERVERとPM2によるダウンタイムなしのデプロイメントパイプライン",
             ],
@@ -275,7 +276,7 @@ export const experience = {
                 details: [
                   "リッチテキストでのニュース、お知らせ、方針の作成、編集、公開",
                   "従業員のユーザーアカウント管理と階層的な役割の割り当て",
-                  "自動化されたLINE WORKSの一斉送信通知のトリガー",
+                  "AIチャットボットの利用統計とフィードバックの追跡",
                   "匿名の従業員フィードバックワークフローの確認と追跡",
                 ],
               },
@@ -284,35 +285,35 @@ export const experience = {
                 details: [
                   "社内ニュースの閲覧と方針/マニュアルライブラリへのアクセス",
                   "「匿名」プライバシートグルを備えた意見やフィードバックの送信",
-                  "方針に埋め込まれた添付ファイルやメディアのダウンロード",
+                  "AIチャットボットと対話し、社内ニュースやマニュアルを検索",
                   "従業員コードによる安全なログイン",
                 ],
               },
             ],
             apiFlows: [
               {
-                title: "コンテンツ公開およびLINE WORKS一斉送信フロー",
+                title: "コンテンツ公開およびAIチャットボット同期フロー",
                 description:
-                  "管理者がTiptapでコンテンツを作成 → NestJSがサニタイズしてMySQLに保存 → LINE WORKSのWebhookをトリガー → 従業員のLINEアカウントに通知を一斉送信。",
+                  "管理者がTiptapでコンテンツを作成 → NestJSがサニタイズしてMySQLに保存 → ニュース・ドキュメントがAIチャットボットの検索対象として登録される。",
               },
               {
                 title: "安全な匿名フィードバックフロー",
                 description:
-                  "従業員が匿名フラグ（isAnonymus）付きで意見を送信 → NestJSがJWTユーザーコンテキストを完全に除去 → 内部告発者を保護するため匿名レコードとしてDBに保存。",
+                  "従業員が匿名フラグ（isAnonymus）付きで意見(Opinion)を送信 → NestJSがJWTユーザーコンテキストを完全に除去 → 内部告発者を保護するため匿名レコードとしてDBに保存。",
               },
               {
-                title: "JWT RBAC 認証フロー",
+                title: "AI チャットボット (RAG) フロー",
                 description:
-                  "従業員コードでログイン → 認証情報の検証 → 厳格なロールペイロードを含むJWTを生成 → 以降の非同期リクエストを認証。",
+                  "ユーザーが質問を入力 → Gemini Routerが過去の会話履歴に基づき関連するドキュメント/ニュースIDを選択 → バックエンドがデータを取得 → Geminiが取得したコンテキストを使用して回答を生成 → トピック統計が記録される。",
               },
             ],
             techDetails:
-              "NestJS REST APIと通信するSvelteKit SPA。TypeORMで最適化されたMySQLデータベース。GitHub Actionsを介してXSERVERにデプロイされ、プロセス管理にPM2、即時メッセージングにLINE WORKS APIを利用。",
+              "NestJS REST APIと通信するSvelteKit SPA。TypeORMで最適化されたMySQLデータベース。Google Geminiを利用したRAG AIチャットボット機能を搭載し、XSERVERにデプロイされPM2で管理されています。",
             engineeringChallenges: [
               {
-                title: "LINE WORKS APIの統合",
+                title: "AIチャットボットのコンテキストとルーティングの最適化",
                 description:
-                  "メインのNestJS HTTPスレッドをブロックすることなく、信頼性の高い一斉送信メッセージングをトリガーする非同期Webhookメカニズムを開発しました。",
+                  "Geminiのトークン使用量を最適化し、社内の人事関連のクエリを正確に分類するため、3段階のRAGパイプライン (Router -> Fetch -> Answer) を実装しました。",
               },
               {
                 title: "複雑なリッチテキストデータの処理",
@@ -329,22 +330,32 @@ export const experience = {
               {
                 title: "概要",
                 description:
-                  "SvelteKitフロントエンドとNestJSバックエンドによる2層アーキテクチャ。PM2によって管理されるXSERVER Linux環境でホストされ、外部のLINE WORKS APIと統合されています。",
+                  "SvelteKitフロントエンドとNestJSバックエンドによる2層アーキテクチャ。PM2によって管理されるXSERVER Linux環境でホストされ、Google Gemini AIを統合しています。",
               },
               {
                 title: "フロントエンド (SvelteKit)",
                 description:
-                  "動的なUI生成、リッチテキストブロック編集（Tiptap）、およびメディアアップロードを処理します。",
+                  "動的なUI生成、リッチテキストブロック編集（Tiptap）、メディアアップロード、およびAIチャットインターフェースを処理します。",
               },
               {
                 title: "バックエンド (NestJS)",
                 description:
-                  "REST API、TypeORMを介したMySQLトランザクション、および非同期LINE WORKS Webhookトリガーを処理する、PM2でクラスター化されたNode.jsサーバー。",
+                  "REST API、TypeORMを介したMySQLトランザクション、およびGemini RAGパイプラインの実行を処理する、PM2でクラスター化されたNode.jsサーバー。",
               },
             ],
             images: {
               functionalMap: `/internal-app-images/functional_map.png`,
               erDiagram: `/internal-app-images/er_diagram.png`,
+            },
+            githubDocs: {
+              architecture:
+                "https://github.com/KieenVux/MyProfolio/blob/main/internal-app/docs/architecture.md",
+              erDiagram:
+                "https://github.com/KieenVux/MyProfolio/blob/main/internal-app/docs/er-diagram.md",
+              features:
+                "https://github.com/KieenVux/MyProfolio/blob/main/internal-app/docs/features.md",
+              functionalMap:
+                "https://github.com/KieenVux/MyProfolio/blob/main/internal-app/docs/functional-map.md",
             },
           },
         },

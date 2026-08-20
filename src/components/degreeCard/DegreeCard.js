@@ -32,7 +32,7 @@ class DegreeCard extends Component {
         <Fade right duration={2000} distance="40px">
           <div
             className="card-body"
-            style={{ width: degree.logo_path ? "70%" : "70%" }}
+            style={{ width: degree.logo_path ? "100%" : "100%" }}
           >
             <div
               className="body-header"

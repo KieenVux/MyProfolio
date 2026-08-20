@@ -52,7 +52,7 @@ Welcome to the source code of my personal portfolio website! This project serves
 
 ## 🔗 Links
 
-- **Portfolio Website**: [https://my-cv-theta.vercel.app/](https://my-cv-theta.vercel.app/)
+- **Portfolio Website**: [https://kv-profolio.vercel.app/](https://kv-profolio.vercel.app/)
 - **GitHub Profile**: [@KieenVux](https://github.com/KieenVux)
 - **Contact**: trungkienks8@gmail.com
 

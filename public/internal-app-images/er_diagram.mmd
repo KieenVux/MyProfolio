@@ -1,0 +1,54 @@
+%%{init: {'theme': 'neutral'}}%%
+erDiagram
+    users {
+        string id PK
+        string email UK
+        string role "ADMIN or EMPLOYEE"
+        string employee_code UK
+        date created_at
+    }
+    opinions {
+        string id PK
+        string content
+        boolean is_anonymous
+        string author_id FK "nullable if anonymous"
+        string target_id FK
+        date created_at
+    }
+    news {
+        string id PK
+        string title
+        string content "HTML"
+        string author_id FK
+        date published_at
+    }
+    documents {
+        string id PK
+        string title
+        string content "HTML"
+        string author_id FK
+        date published_at
+    }
+    chat_topic_labels {
+        string id PK
+        string label UK
+        boolean excludeFromStatistics
+    }
+    topic_statistics {
+        string id PK
+        string label_id FK
+        string yearMonth
+        int count
+    }
+    feedback_logs {
+        string id PK
+        string question
+        string answer
+        string email "nullable"
+        date created_at
+    }
+
+    users ||--o{ opinions : "writes/receives"
+    users ||--o{ news : "authors"
+    users ||--o{ documents : "authors"
+    chat_topic_labels ||--o{ topic_statistics : "has statistics"
