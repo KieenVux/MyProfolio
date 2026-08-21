@@ -58,10 +58,8 @@ export default function Greeting(props) {
             <img
               alt="Vu Trung Kien"
               src={
-                new URL(
-                  "../../assests/images/animated_ashutosh.png",
-                  import.meta.url
-                ).href
+                new URL("../../assests/images/kien_avatar.png", import.meta.url)
+                  .href
               }
               style={{
                 width: "100%",

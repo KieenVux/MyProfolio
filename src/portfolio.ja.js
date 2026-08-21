@@ -976,7 +976,7 @@ export const publications = {
 export const contactPageData = {
   contactSection: {
     title: "お問い合わせ",
-    profile_image_path: "animated_ashutosh.png",
+    profile_image_path: "kien_avatar.png",
     description: "ソーシャルメディアやメールでお気軽にご連絡ください。",
   },
   blogSection: {

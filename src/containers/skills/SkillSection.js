@@ -29,7 +29,7 @@ class SkillSection extends Component {
               <Fade left duration={2000}>
                 <div className="skills-image-div">
                   {/* <img
-                    alt="Ashutosh is Analysing Data"
+                    alt="Vu Trung Kien is Analysing Data"
                     src={new URL(`../../assests/images/${skill.imagePath}`, import.meta.url).href}
                   ></img> */}
                   <GetSkillSvg fileName={skill.fileName} theme={theme} />
