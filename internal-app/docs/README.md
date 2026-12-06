@@ -1,17 +1,19 @@
-# Internal App — HR Portal & 360 Feedback
+# Internal Portal — News, Documents & AI Chatbot
 
-A comprehensive internal platform for distributing company news, policies, and manuals, alongside a robust 360-degree feedback system and an AI-powered Chatbot (Gemini RAG).
+A comprehensive internal platform for distributing company news, policies, and manuals, alongside an employee feedback box and an AI-powered Chatbot (Gemini RAG). Used by 400+ employees.
 
 ## Overview
 
-This platform empowers HR administrators to manage content using a rich-text editor (Tiptap) while allowing employees to submit anonymous 360-degree feedback (Opinions) and interact with an intelligent Chatbot to retrieve policy information instantly.
+Administrators manage content with a rich-text editor (Tiptap). Employees read news and documents, send opinions to managers or the president (anonymously if they choose), and ask the chatbot about internal rules and manuals in Japanese, Vietnamese or Myanmar.
 
 ## Tech Stack
 
-- **Frontend**: SvelteKit, Tiptap, TailwindCSS
+- **Frontend**: SvelteKit (Svelte 5), Tiptap
 - **Backend**: NestJS, TypeScript, RESTful API
 - **Database**: MySQL, TypeORM
-- **AI Integration**: Google Gemini (Retrieval-Augmented Generation)
+- **AI Integration**: Google Gemini (Retrieval-Augmented Generation, no vector database)
+- **Notifications**: LINE WORKS bot, web push
+- **Hosting**: Xserver, PM2
 
 ## Documentation Structure
 

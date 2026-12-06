@@ -7,11 +7,11 @@ export const settings = {
 export const seo = {
   title: "Vu Trung Kien | Portfolio",
   description:
-    "A highly capable Software Engineer with 3+ years of hands-on experience in designing, building, and deploying scalable backend systems and microservices. Aspiring to leverage technical expertise to become a Bridge Software Engineer (BrSE) or Project Manager (PM).",
+    "A highly capable Software Engineer with 4+ years of hands-on experience in designing, building, and deploying scalable backend systems and microservices. Aspiring to leverage technical expertise to become a Bridge Software Engineer (BrSE) or Project Manager (PM).",
   og: {
     title: "Vu Trung Kien Portfolio",
     type: "website",
-    url: "https://kv-profolio.vercel.app/",
+    url: "https://kv19-portfolio.vercel.app/",
   },
 };
 
@@ -20,7 +20,7 @@ export const greeting = {
   logo_name: "Vu Trung Kien",
   nickname: "Kien",
   subTitle:
-    "A highly capable Software Engineer with 3+ years of hands-on experience in designing, building, and deploying scalable backend systems and microservices. Strong proficiency in Node.js, NestJS, and AWS. Aspiring to leverage my technical expertise and communication skills to become a Bridge Software Engineer (BrSE) or Project Manager (PM) in the future.",
+    "A highly capable Software Engineer with 4+ years of hands-on experience in designing, building, and deploying scalable backend systems and microservices. Strong proficiency in Node.js, NestJS, and AWS. Aspiring to leverage my technical expertise and communication skills to become a Bridge Software Engineer (BrSE) or Project Manager (PM) in the future.",
   resumeLink: "/VuTrungKien-BackendDeveloper.pdf",
 };
 
@@ -139,124 +139,240 @@ export const experience = {
         {
           id: "luana-oluolu",
           name: "Luana'olu'olu — EC Shop",
-          duration: "9/2025 - 12/2025",
+          duration: "9/2025 - present",
           description:
-            "E-commerce site for a dessert & frozen-food shop, built from scratch as sole developer.",
+            "Online shop and admin panel for a dessert & frozen-food brand, built from scratch as the sole developer. Replaced the shop's old hosted EC service and migrated its data. About 300 customers order through it.",
           projectLinks: {
             website: "https://luana-olu-olu.vercel.app/",
             userManual: "/LuanaOluOlu-introduction.pdf",
           },
           techStack: [
             "TypeScript",
+            "SvelteKit",
             "NestJS",
-            "PostgreSQL",
-            "HTML",
-            "RESTful API",
-            "AWS",
-            "Docker",
-            "GitHub Actions",
+            "MySQL (MariaDB)",
+            "TypeORM",
+            "LINE Login",
+            "LINE Messaging API",
+            "Jest",
+            "PM2",
+            "Xserver",
           ],
           responsibilities: [
-            "Built full project from scratch (requirements → deploy)",
-            "CRUD for products, categories, users & orders",
-            "LINE Login, LINE Rich-Menu & LINE message integration",
-            "fincode credit-card payment integration",
-            "AWS infra setup: EC2, S3, CodeBuild, ECR, R53",
-            "Automated CI/CD via GitHub Actions",
+            "Built the frontend (SvelteKit) and backend (NestJS) from scratch as the only developer, from requirements to release and operation",
+            "Shop: LINE Login, catalog with variants & stock, favorites, restock requests, cart, checkout (cash / PayPay on delivery), order history & cancel requests",
+            "Admin panel: products, categories, customer approval, order status & delivery dates",
+            "Stamp card that turns delivered orders into discount coupons",
+            "LINE messages to customers and admins (approval, new order, delivery, cancellation)",
+            "Migrated customers, products and order history from the old shop with CSV import scripts",
+            "Deployed on Xserver with PM2 behind Apache; unit, integration and e2e tests with Jest",
           ],
-          githubDocs: {
-            architecture:
-              "https://github.com/KieenVux/MyProfolio/blob/main/luana-oluolu/docs/architecture.md",
-            erDiagram:
-              "https://github.com/KieenVux/MyProfolio/blob/main/luana-oluolu/docs/er-diagram.md",
-            features:
-              "https://github.com/KieenVux/MyProfolio/blob/main/luana-oluolu/docs/features.md",
-          },
           extendedDetails: {
             features: [
-              "Headless CMS integration for dynamic product catalogs",
-              "Real-time order tracking via LINE messaging API",
-              "Automated payment reconciliation with fincode",
-              "Infrastructure as code using Terraform on AWS",
+              "LINE-only login: first login opens a profile form, and ordering starts after an admin approves the account",
+              "Catalog with categories, search, recommended items, and product variants that each have their own price and stock",
+              "Favorites and restock requests, so the shop can see which sold-out items customers want",
+              "Checkout with a desired delivery date (closed days blocked) and payment on delivery (cash or PayPay)",
+              "Stamp card: stamps come from delivered orders and a full card becomes a discount coupon",
+              "LINE notifications to customers and admins, plus a PWA for both the shop and the admin panel",
             ],
             userRoles: [
               {
                 role: "Customer",
                 details: [
-                  "Browse products and purchase via LINE login",
-                  "Receive order updates directly in LINE chat",
+                  "Log in with LINE, register a profile, and wait for approval",
+                  "Browse products, add favorites, and request restocks",
+                  "Order with a desired delivery date and pay on delivery",
+                  "Check order history, ask to cancel, and collect stamps",
                 ],
               },
               {
-                role: "Admin (Shop Owner)",
+                role: "Admin (shop staff)",
                 details: [
-                  "Manage inventory and update product details",
-                  "Process incoming orders and handle refunds",
-                  "Configure LINE Rich Menu dynamically",
+                  "Manage products, variants, stock and categories",
+                  "Approve new customers and set their delivery course",
+                  "Move orders from WAITING to DONE, change delivery dates, and handle cancel requests",
+                  "See restock requests for sold-out items",
                 ],
               },
             ],
             apiFlows: [
               {
-                title: "Checkout Flow",
+                title: "LINE Login & Approval Flow",
                 description:
-                  "User selects items → Cart validation → Payment Intent created via fincode → User confirms → Webhook confirms payment → Order marked 'Paid' → LINE notification sent.",
+                  "Customer clicks LINE Login → NestJS exchanges the code with LINE → user found or created by LINE user ID → httpOnly session cookie set → SvelteKit sends a new customer to /register, an unapproved one to /pending → admin approves → customer gets a LINE message.",
               },
               {
-                title: "LINE Login Flow",
+                title: "Checkout Flow (one transaction)",
                 description:
-                  "User clicks LINE Login → Redirected to LINE Auth → Code exchanged for Token → Profile fetched → Account linked/created → JWT issued.",
+                  "Check the idempotency key → lock the cart lines → take stock with a conditional UPDATE (stock_remain >= quantity) → save the order and line snapshots → claim the coupon → empty the cart → commit → LINE message to the customer and admins (not awaited).",
+              },
+              {
+                title: "Order Status & Stamp Flow",
+                description:
+                  "Admin moves the order WAITING → CONFIRMED → DELIVERING → DONE → the stamp goes on the customer's card in the same transaction → a full card becomes a coupon → customer is told by LINE.",
+              },
+              {
+                title: "Data Migration Flow",
+                description:
+                  "CSV export of the old shop → import CLI loads it into a staging table and checks it (required values, unique IDs) → rows saved with their old ID (legacy_id) → rows that were already imported are refused.",
               },
             ],
             techDetails:
-              "NestJS monolithic architecture with a PostgreSQL database. The frontend is built dynamically, interacting heavily with LINE APIs for seamless mobile user experiences.",
+              "One SvelteKit app (customer shop and admin panel) in front of a NestJS REST API with TypeORM and MariaDB (MySQL). SvelteKit loads page data on the server and forwards the httpOnly session cookie, so no token is kept in browser JavaScript. LINE Login is the only customer login, and LINE Messaging sends the notifications. Both apps run on Xserver as PM2 processes behind Apache.",
             engineeringChallenges: [
               {
-                title: "Idempotent Payment Processing",
+                title: "No Double Orders, No Overselling",
                 description:
-                  "Ensured double-charging was impossible by implementing strict idempotency keys in NestJS combined with database-level constraints.",
+                  "Checkout runs in one transaction: cart lines are locked, stock is taken with a conditional UPDATE, and any failure rolls everything back. An idempotency key with a unique index turns a double tap or a lost response into the same order instead of a second one.",
               },
               {
-                title: "LINE API Rate Limits",
+                title: "Moving Off the Old Shop Safely",
                 description:
-                  "Implemented Redis caching and a queue system to batch outgoing LINE messages during high-volume periods (e.g. promotional pushes).",
+                  "Wrote CSV import scripts for customers, products and orders that check the data in a staging table first and keep each old ID, so imported orders and stamps stay linked to the right customer.",
+              },
+              {
+                title: "Notifications That Never Break Orders",
+                description:
+                  "LINE messages are sent after the change is saved and are not awaited. If LINE is down or a customer blocked the account, the error is logged and the order still succeeds.",
               },
             ],
             systemArchitecture: [
               {
                 title: "Overview",
                 description:
-                  "Single API Gateway (NestJS) handling Webhooks, Auth, and Business Logic. Hosted on AWS EC2, with static assets served via CloudFront.",
+                  "SvelteKit frontend + NestJS backend + MariaDB, on Xserver. Apache sends /api and /uploads to the NestJS process and everything else to the SvelteKit process; PM2 keeps both alive.",
+              },
+              {
+                title: "Frontend (SvelteKit)",
+                description:
+                  "Customer shop and admin panel in one app. Server-side loads, form actions for checkout and profile, and an allowlisted proxy for small actions like favorites and cart buttons.",
+              },
+              {
+                title: "Backend (NestJS)",
+                description:
+                  "Modules for auth, users, catalog, cart, orders, stamp cards and LINE messages. TypeORM migrations, Swagger docs, and tests against a real MariaDB with Testcontainers.",
               },
             ],
             images: {
               functionalMap: `/luana-images/functional_map.png`,
               erDiagram: `/luana-images/er_diagram.png`,
             },
+            githubDocs: {
+              architecture:
+                "https://github.com/KieenVux/MyProfolio/blob/main/Hamanoya/LuanaOluOlu/docs/architecture.md",
+              erDiagram:
+                "https://github.com/KieenVux/MyProfolio/blob/main/Hamanoya/LuanaOluOlu/docs/er-diagram.md",
+              apiFlows:
+                "https://github.com/KieenVux/MyProfolio/blob/main/Hamanoya/LuanaOluOlu/docs/api-flow.md",
+              features:
+                "https://github.com/KieenVux/MyProfolio/blob/main/Hamanoya/LuanaOluOlu/docs/features.md",
+              functionalMap:
+                "https://github.com/KieenVux/MyProfolio/blob/main/Hamanoya/LuanaOluOlu/docs/functional-map.md",
+            },
           },
         },
         {
           id: "internal-app",
-          name: "Internal App — HR Portal & 360 Feedback",
-          duration: "9/2025 - present",
+          name: "Internal Portal — News, Documents & AI Chatbot",
+          duration: "12/2025 - present",
           description:
-            "A comprehensive internal platform for distributing company news, policies, and manuals, alongside a robust 360-degree feedback system.",
+            "Company portal for news, notices, manuals and policies, an employee feedback box, and an AI chatbot (RAG) that answers questions from internal documents. Built from scratch as the sole developer; used by 400+ employees.",
           techStack: [
+            "TypeScript",
             "SvelteKit",
             "NestJS",
-            "TypeScript",
             "MySQL",
+            "Gemini API",
             "Tiptap",
-            "TailwindCSS",
-            "RESTful API",
             "LINE WORKS API",
+            "Jest",
+            "PM2",
+            "Xserver",
           ],
           responsibilities: [
-            "Sole developer (FE + BE) building the entire product",
-            "Implement rich-text editing & data management (Tiptap)",
-            "Automated testing structure & internal notifications",
-            "AI Chatbot integration using Google Gemini (RAG) for internal policies",
+            "Sole developer (frontend + backend), from requirements to release and operation",
+            "Admin features to post and manage news, notices, manuals and policies (Tiptap rich-text editor)",
+            "Feedback box: employees send opinions to managers or the president, anonymously if they choose",
+            "AI chatbot (Gemini API, RAG) that answers from internal documents, in Japanese, Vietnamese and Myanmar",
+            "LINE WORKS bot and web push notifications",
+            "Swagger API docs, Jest unit / integration / e2e tests, CI with GitHub Actions, deployment with PM2",
           ],
+          extendedDetails: {
+            features: [
+              "Rich-text news, notices, manuals and policies written with Tiptap",
+              "Feedback box with an optional anonymous mode: the sender's name is hidden from the people who read it",
+              "AI chatbot with Retrieval-Augmented Generation (RAG): Gemini picks the relevant documents, then answers only from them",
+              "Japanese, Vietnamese and Myanmar support for a multinational workforce",
+              "LINE WORKS bot messages (with retries) and web push notifications",
+            ],
+            userRoles: [
+              {
+                role: "Employee",
+                details: [
+                  "Read news, notices, manuals and policies",
+                  "Send opinions to managers or the president, anonymously if they choose",
+                  "Ask the AI chatbot about internal rules and manuals",
+                ],
+              },
+              {
+                role: "Admin / Manager",
+                details: [
+                  "Create and publish news, notices and documents",
+                  "Manage users and categories",
+                  "Read opinions in a shared manager inbox",
+                  "See anonymous chatbot topic statistics",
+                ],
+              },
+            ],
+            apiFlows: [
+              {
+                title: "Opinion Submission Flow",
+                description:
+                  "Employee writes an opinion → chooses the recipient (managers or the president) and whether to post anonymously → NestJS saves it in MySQL → a background job sends a LINE WORKS message to the recipient, retrying for about an hour if sending fails.",
+              },
+              {
+                title: "AI Chatbot RAG Flow",
+                description:
+                  "User asks a question → Gemini selects the relevant document / news IDs from a list of titles → backend fetches their full text from MySQL → Gemini answers only from that text → the question's topic is logged anonymously for statistics.",
+              },
+            ],
+            techDetails:
+              "SvelteKit acts as a BFF (Backend-for-Frontend) in front of a NestJS REST API. MySQL with TypeORM stores the data, Tiptap keeps rich text as clean JSON, and Google Gemini powers the RAG chatbot without a vector database. Deployed on Xserver with PM2.",
+            engineeringChallenges: [
+              {
+                title: "Rich Text State Management",
+                description:
+                  "Built a flow to manage, sanitize, and serve the JSON/HTML content generated by Tiptap across the SvelteKit frontend and NestJS backend.",
+              },
+              {
+                title: "RAG Without a Vector Database",
+                description:
+                  "Used Gemini as a router over document titles, then answered from the full text of the chosen documents (Router → Fetch → Answer). This keeps answers grounded in internal documents and keeps token use low, with no vector database to run.",
+              },
+            ],
+            systemArchitecture: [
+              {
+                title: "Overview",
+                description:
+                  "2-tier architecture with a SvelteKit frontend and a NestJS backend, hosted on Xserver and run by PM2, with Google Gemini for the AI chatbot.",
+              },
+              {
+                title: "Frontend (SvelteKit)",
+                description:
+                  "Handles the UI, rich-text editing (Tiptap), media uploads, and the AI chat interface. The session token stays in an httpOnly cookie on the server side.",
+              },
+              {
+                title: "Backend (NestJS)",
+                description:
+                  "Node.js server run by PM2, handling REST APIs, MySQL transactions via TypeORM, LINE WORKS notifications, and the Gemini RAG pipeline.",
+              },
+            ],
+            images: {
+              functionalMap: `/internal-app-images/functional_map.png`,
+              erDiagram: `/internal-app-images/er_diagram.png`,
+            },
+          },
           githubDocs: {
             architecture:
               "https://github.com/KieenVux/MyProfolio/blob/main/internal-app/docs/architecture.md",
@@ -267,95 +383,22 @@ export const experience = {
             functionalMap:
               "https://github.com/KieenVux/MyProfolio/blob/main/internal-app/docs/functional-map.md",
           },
-          extendedDetails: {
-            features: [
-              "Anonymous 360-degree evaluation (Opinions) with secure data isolation",
-              "Rich-text feedback forms using Tiptap integration",
-              "AI Chatbot Assistant with Retrieval-Augmented Generation (RAG) for internal policies",
-              "Dynamic reporting dashboards for HR administrators",
-            ],
-            userRoles: [
-              {
-                role: "Employee",
-                details: [
-                  "Submit anonymous reviews for peers",
-                  "View aggregated personal feedback",
-                  "Interact with AI chatbot to query internal news and manuals",
-                ],
-              },
-              {
-                role: "HR Admin",
-                details: [
-                  "Create and schedule review cycles",
-                  "Monitor submission completion rates",
-                  "Export anonymous reports",
-                ],
-              },
-            ],
-            apiFlows: [
-              {
-                title: "Evaluation Submission Flow",
-                description:
-                  "Employee fills Tiptap form → Payload sanitized in SvelteKit → NestJS validates relationships → Anonymized record saved to MySQL.",
-              },
-              {
-                title: "AI Chatbot RAG Flow",
-                description:
-                  "User asks question → Gemini Router selects relevant Document/News IDs based on prompt history → Backend fetches data → Gemini generates answer using retrieved context → Topic statistics are logged.",
-              },
-            ],
-            techDetails:
-              "SvelteKit acts as a BFF (Backend-for-Frontend) communicating with a robust NestJS backend. MySQL is used for structured data, Tiptap ensures clean JSON-based rich text storage, and Google Gemini powers the RAG AI chatbot.",
-            engineeringChallenges: [
-              {
-                title: "Rich Text State Management",
-                description:
-                  "Engineered a seamless flow to manage, sanitize, and serve complex JSON/HTML states generated by Tiptap across the SvelteKit frontend and NestJS backend.",
-              },
-              {
-                title: "Optimizing AI Chatbot Context & Routing",
-                description:
-                  "Implemented a 3-stage RAG pipeline (Router -> Fetch -> Answer) to optimize Gemini token usage and accurately classify internal HR queries.",
-              },
-            ],
-            systemArchitecture: [
-              {
-                title: "Overview",
-                description:
-                  "2-tier architecture with SvelteKit frontend and NestJS backend. Hosted on an XSERVER Linux environment managed by PM2, integrating Google Gemini for AI capabilities.",
-              },
-              {
-                title: "Frontend (SvelteKit)",
-                description:
-                  "Handles dynamic UI generation, rich-text block editing (Tiptap), media uploads, and AI chat interface.",
-              },
-              {
-                title: "Backend (NestJS)",
-                description:
-                  "PM2-clustered Node.js server handling REST APIs, MySQL transactions via TypeORM, and Gemini RAG pipeline execution.",
-              },
-            ],
-            images: {
-              functionalMap: `/internal-app-images/functional_map.png`,
-              erDiagram: `/internal-app-images/er_diagram.png`,
-            },
-          },
         },
       ],
     },
     {
       name: "Tamayoshi 玉吉製作所",
       role: "Software Engineer",
-      duration: "6/2025 - 8/2025",
+      duration: "5/2025 - 8/2025",
       color: "#555555",
       logo_path: "tamayoshi_logo.png",
       projects: [
         {
           id: "t-next",
-          name: "T-Next — Loan Management Dashboard",
-          duration: "6/2025 - 8/2025",
+          name: "T-Next — Estimate & Purchase Management System",
+          duration: "5/2025 - 8/2025",
           description:
-            "Platform managing the loan lifecycle from borrower verification to repayment. Team of 4.",
+            "Internal business system for managing estimate projects and purchase items. Team of 4.",
           techStack: [
             "C#",
             "TypeScript",
@@ -375,7 +418,7 @@ export const experience = {
     {
       name: "Finviet",
       role: "Backend Developer",
-      duration: "6/2024 - 6/2025",
+      duration: "6/2024 - 5/2025",
       color: "#9b1578",
       logo_path: "finviet_logo.png",
       projects: [
@@ -547,7 +590,7 @@ export const experience = {
         {
           id: "finviet-lending",
           name: "Lending — Loan Lifecycle Platform",
-          duration: "1/2025 - 6/2025",
+          duration: "10/2024 - 5/2025",
           description:
             "Comprehensive platform managing the full loan lifecycle from borrower verification to disbursement and repayment.",
           techStack: ["NestJS", "RESTful", "PostgreSQL", "Microservices"],
@@ -707,7 +750,7 @@ export const experience = {
         {
           id: "merritrade",
           name: "Merritrade — Trading Tournament Platform",
-          duration: "6/2022 - 12/2022",
+          duration: "6/2022 - 5/2024",
           description:
             "Trading tournament platform for investors. Role: Fullstack (Backend 70%, Frontend 20%, DevOps 10%).",
           techStack: [
@@ -822,7 +865,9 @@ export const experience = {
             "ReactJS",
             "Strapi",
             "NestJS",
-            "MongoDB",
+            "Hasura",
+            "GraphQL",
+            "PostgreSQL",
             "RESTful",
             "AWS",
             "Cognito",
@@ -831,6 +876,7 @@ export const experience = {
           ],
           responsibilities: [
             "Built full project from scratch",
+            "Designed two PostgreSQL databases: one for Hasura (GraphQL) and the NestJS microservices, one for the Strapi CMS",
             "User features: create complaints, join events, read news",
             "Dashboard: manage complaints by team, create/edit events, teams & news",
             "AWS infra & CI/CD (EC2, S3, Cognito, Amplify, CodePipeline)",

@@ -7,11 +7,11 @@ export const settings = {
 export const seo = {
   title: "ヴー・チュン・キエン | ポートフォリオ",
   description:
-    "3年以上の実務経験を持つソフトウェアエンジニア。スケーラブルなバックエンドシステムやマイクロサービスの設計・構築・デプロイを得意としています。将来的にはブリッジSE（BrSE）やプロジェクトマネージャー（PM）を目指しています。",
+    "約4年の実務経験を持つソフトウェアエンジニア。スケーラブルなバックエンドシステムやマイクロサービスの設計・構築・デプロイを得意としています。将来的にはブリッジSE（BrSE）やプロジェクトマネージャー（PM）を目指しています。",
   og: {
     title: "Vu Trung Kien Portfolio",
     type: "website",
-    url: "https://kv-profolio.vercel.app/",
+    url: "https://kv19-portfolio.vercel.app/",
   },
 };
 
@@ -20,7 +20,7 @@ export const greeting = {
   logo_name: "Vu Trung Kien",
   nickname: "キエン",
   subTitle:
-    "3年以上の実務経験を持つソフトウェアエンジニアです。スケーラブルなバックエンドシステムやマイクロサービスの設計・構築・デプロイを得意としています（Node.js, NestJS, AWS 等）。将来的には、技術力とコミュニケーション能力を活かし、ブリッジSE（BrSE）やプロジェクトマネージャー（PM）として活躍することを目指しています。",
+    "約4年の実務経験を持つソフトウェアエンジニアです。スケーラブルなバックエンドシステムやマイクロサービスの設計・構築・デプロイを得意としています（Node.js, NestJS, AWS 等）。将来的には、技術力とコミュニケーション能力を活かし、ブリッジSE（BrSE）やプロジェクトマネージャー（PM）として活躍することを目指しています。",
   resumeLink: "/履歴書_職務経歴書_VuTrungKien.pdf",
 };
 
@@ -139,208 +139,233 @@ export const experience = {
         {
           id: "luana-oluolu",
           name: "Luana'olu'olu — ECサイト",
-          duration: "2025年9月 - 2025年12月",
+          duration: "2025年9月 - 現在",
           description:
-            "1人開発者としてゼロから構築した、デザート＆冷凍食品専門のECサイト。",
+            "デザート・冷凍食品のショップのECサイトと管理画面を、1人でゼロから開発。以前使っていたECサービスから新しいシステムに移行し、データも移しました。約300名のお客様が注文に使っています。",
           projectLinks: {
             website: "https://luana-olu-olu.vercel.app/",
             userManual: "/LuanaOluOlu-introduction.pdf",
           },
           techStack: [
             "TypeScript",
+            "SvelteKit",
             "NestJS",
-            "PostgreSQL",
-            "HTML",
-            "RESTful API",
-            "AWS",
-            "Docker",
-            "GitHub Actions",
+            "MySQL (MariaDB)",
+            "TypeORM",
+            "LINE Login",
+            "LINE Messaging API",
+            "Jest",
+            "PM2",
+            "Xserver",
           ],
           responsibilities: [
-            "要件定義からデプロイまで一貫して担当",
-            "商品・カテゴリ・注文・会員情報のCRUD機能開発",
-            "LINEログイン・リッチメニュー・メッセージ連携の実装",
-            "fincodeクレジットカード決済の導入",
-            "AWSインフラ構築：EC2、S3、CodeBuild、ECR、R53",
+            "フロントエンド（SvelteKit）とバックエンド（NestJS）を1人でゼロから開発（要件定義からリリース・運用まで）",
+            "ショップ：LINEログイン、商品一覧（種類・在庫）、お気に入り、再入荷リクエスト、カート、注文（代引き・PayPay）、注文履歴・キャンセル申請",
+            "管理画面：商品・カテゴリ管理、会員の承認、注文ステータス・配達日の管理",
+            "配達が終わった注文でスタンプがたまり、クーポンになるスタンプカード機能",
+            "お客様と管理者へのLINE通知（承認・新しい注文・配達・キャンセル）",
+            "以前のショップのお客様・商品・注文履歴を、CSVインポートで新しいシステムに移行",
+            "Xserver・PM2（Apache経由）での本番運用、Jestでの単体・結合・E2Eテスト",
           ],
           extendedDetails: {
             features: [
-              "顧客向けストアフロントと管理者ポータルを分離するデュアルWebアプリアーキテクチャ",
-              "LINE SSOログインによるスムーズなオンボーディングとチェックアウト",
-              "fincodeを使用したPCI準拠の決済ゲートウェイ統合",
-              "LINE Messaging APIを介してプッシュされる自動注文レシート",
-              "完全に自動化されたAWS CI/CDパイプライン（CodePipeline、CodeBuild、ECR）",
+              "LINEだけでログイン：初めてのときはプロフィールを登録し、管理者が承認してから注文できる",
+              "カテゴリ・検索・おすすめ商品。商品ごとに種類（バリエーション）があり、それぞれに価格と在庫を持つ",
+              "お気に入りと再入荷リクエストで、売り切れ商品の人気がわかる",
+              "注文時に配達希望日を選べる（休みの日は選べない）。支払いは配達時に現金かPayPay",
+              "スタンプカード：配達が終わった注文でスタンプがたまり、いっぱいになると割引クーポンになる",
+              "お客様と管理者へのLINE通知。ショップと管理画面はPWAとしても使える",
             ],
             userRoles: [
               {
-                role: "顧客",
+                role: "お客様",
                 details: [
-                  "デザートや冷凍食品の製品カタログの閲覧",
-                  "ショッピングカートの管理とfincodeを介したクレジットカード決済の完了",
-                  "LINE経由でのスムーズなログインと注文履歴の追跡",
+                  "LINEでログインし、プロフィールを登録して承認を待つ",
+                  "商品を見る、お気に入りに追加する、再入荷をリクエストする",
+                  "配達希望日を選んで注文し、配達時に支払う",
+                  "注文履歴の確認、キャンセル申請、スタンプの確認",
                 ],
               },
               {
-                role: "管理者 / ストアマネージャー",
+                role: "管理者（ショップのスタッフ）",
                 details: [
-                  "製品/カテゴリの作成および更新による在庫管理",
-                  "保留中（PENDING）の注文の監視および処理",
-                  "フルフィルメントステータスを出荷済み（SHIPPED）に更新し、顧客に自動通知",
+                  "商品・種類・在庫・カテゴリの管理",
+                  "新しいお客様の承認と配達コースの設定",
+                  "注文ステータスの変更（WAITING → DONE）、配達日の変更、キャンセル申請への対応",
+                  "売り切れ商品の再入荷リクエストの確認",
                 ],
               },
             ],
             apiFlows: [
               {
-                title: "LINE SSO 認証フロー (ストアフロント)",
+                title: "LINEログイン・承認フロー",
                 description:
-                  "顧客が「LINEでログイン」をクリック → NestJSが認証コードをアクセストークンと交換 → line_idを介してユーザーを更新（Upsert） → JWTを返す。",
+                  "お客様が「LINEでログイン」を押す → NestJSがLINEとコードを交換 → LINEのユーザーIDでユーザーを検索・作成 → httpOnlyのセッションCookieを設定 → SvelteKitが新しいお客様を /register、未承認のお客様を /pending へ → 管理者が承認 → お客様にLINEで通知。",
               },
               {
-                title:
-                  "チェックアウト & Fincode決済Webhookフロー (ストアフロント)",
+                title: "注文フロー（1つのトランザクション）",
                 description:
-                  "注文作成（PENDING） → Fincode経由で決済インテント作成 → 非同期Webhookが決済を完了 → 注文をPAIDに更新し、在庫を差し引く。",
+                  "冪等性キーを確認 → カートの行をロック → 条件付きUPDATE（stock_remain >= 数量）で在庫を減らす → 注文と明細のスナップショットを保存 → クーポンを使用 → カートを空にする → コミット → お客様と管理者にLINE通知（待たない）。",
               },
               {
-                title: "注文フルフィルメントフロー (管理者ポータル)",
+                title: "注文ステータス・スタンプフロー",
                 description:
-                  "管理者がPAIDの注文を確認 → SHIPPEDとしてマーク → NestJSがLINE Messaging APIをトリガーして顧客に通知。",
+                  "管理者が注文を WAITING → CONFIRMED → DELIVERING → DONE に変更 → 同じトランザクションでスタンプを追加 → スタンプがいっぱいになるとクーポンに → お客様にLINEで通知。",
+              },
+              {
+                title: "データ移行フロー",
+                description:
+                  "以前のショップのCSV → インポート用のCLIがステージング用のテーブルに入れてチェック（必須項目・IDの重複） → 以前のID（legacy_id）を残して保存 → すでにインポートした行は受け付けない。",
               },
             ],
             techDetails:
-              "単一のNestJS RESTful APIとPostgreSQLをバックエンドに持つデュアルHTML/JS Webアプリ。SSO/メッセージングにLINE API、決済にfincodeを統合。Dockerでコンテナ化され、自動化されたCodePipeline CI/CDワークフローを介してAWS EC2にデプロイ。",
+              "1つのSvelteKitアプリ（ショップと管理画面）と、NestJSのREST API（TypeORM・MariaDB/MySQL）の構成。SvelteKitがサーバー側でデータを取得し、httpOnlyのセッションCookieをバックエンドに渡すので、ブラウザのJavaScriptにトークンを持たない。お客様のログインはLINEだけで、通知もLINE Messaging APIで送る。どちらのアプリもXserver上でPM2のプロセスとして動き、Apacheから振り分ける。",
             engineeringChallenges: [
               {
-                title: "決済のためのアトミックなデータベーストランザクション",
+                title: "二重注文と在庫の売りすぎを防ぐ",
                 description:
-                  "PostgreSQLトランザクションを使用して競合状態を防ぎ、Fincodeからの非同期決済の確実なキャプチャ後にのみ在庫の差し引きが行われるようにしました。",
+                  "注文は1つのトランザクションで処理。カートの行をロックし、条件付きUPDATEで在庫を減らし、1つでも失敗したらすべてロールバックする。冪等性キーにユニークインデックスを付けて、ボタンの2回押しやレスポンスが届かない場合でも、2つ目の注文ができないようにした。",
               },
               {
-                title: "デュアルフロントエンドのCORSおよび認証管理",
+                title: "以前のショップからの安全なデータ移行",
                 description:
-                  "安全なCORSポリシーを設定し、JWT認証戦略を分離して、2つの異なるフロントエンドが1つのバックエンドと安全にやり取りできるようにしました。",
+                  "お客様・商品・注文のCSVインポートを作成。先にステージング用のテーブルでデータをチェックし、以前のIDを残すことで、移行した注文やスタンプが正しいお客様につながるようにした。",
               },
               {
-                title: "自動化されたAWS CI/CDパイプライン",
+                title: "通知の失敗で注文を止めない",
                 description:
-                  "CodeBuild、ECR、およびEC2を使用してダウンタイムなしのデプロイメントパイプラインを構築し、プラットフォーム全体のリリースの自動化を実現しました。",
+                  "LINE通知は変更を保存した後に送り、結果を待たない。LINEが止まっていたり、お客様がブロックしていたりしても、エラーをログに残すだけで注文は成功する。",
               },
             ],
             systemArchitecture: [
               {
                 title: "概要",
                 description:
-                  "中央のNestJSバックエンドを持つデュアルフロントエンドアーキテクチャ。ALB、EC2、RDS、S3、およびRoute53を利用してAWSインフラストラクチャ上でホスト。",
+                  "SvelteKit（フロントエンド）＋ NestJS（バックエンド）＋ MariaDB の構成で、Xserverで運用。Apacheが /api と /uploads をNestJSに、それ以外をSvelteKitに振り分け、PM2で両方を動かし続ける。",
               },
               {
-                title: "フロントエンド (HTML/JS)",
+                title: "フロントエンド (SvelteKit)",
                 description:
-                  "分離された顧客向けストアフロント（モバイル最適化されたチェックアウト）と管理者ポータル（在庫/注文管理）。",
+                  "ショップと管理画面を1つのアプリで管理。サーバー側でのデータ取得、注文・プロフィールはフォームアクション、お気に入りやカートのボタンは許可リスト付きのプロキシで処理。",
               },
               {
-                title: "バックエンドコア & AWS",
+                title: "バックエンド (NestJS)",
                 description:
-                  "REST APIとWebhookを処理するNestJS。Docker化されEC2にデプロイ。Amazon RDSでホストされるPostgreSQLデータベース。",
+                  "認証・ユーザー・商品・カート・注文・スタンプカード・LINE通知のモジュール。TypeORMのマイグレーション、Swaggerでの API仕様、Testcontainersを使った本物のMariaDBでのテスト。",
               },
             ],
             images: {
               functionalMap: `/luana-images/functional_map.png`,
               erDiagram: `/luana-images/er_diagram.png`,
             },
+            githubDocs: {
+              architecture:
+                "https://github.com/KieenVux/MyProfolio/blob/main/Hamanoya/LuanaOluOlu/docs/architecture.md",
+              erDiagram:
+                "https://github.com/KieenVux/MyProfolio/blob/main/Hamanoya/LuanaOluOlu/docs/er-diagram.md",
+              apiFlows:
+                "https://github.com/KieenVux/MyProfolio/blob/main/Hamanoya/LuanaOluOlu/docs/api-flow.md",
+              features:
+                "https://github.com/KieenVux/MyProfolio/blob/main/Hamanoya/LuanaOluOlu/docs/features.md",
+              functionalMap:
+                "https://github.com/KieenVux/MyProfolio/blob/main/Hamanoya/LuanaOluOlu/docs/functional-map.md",
+            },
           },
         },
         {
           id: "internal-app",
-          name: "社内アプリ — お知らせ・フィードバック",
+          name: "社内ポータル — お知らせ・社内文書・AIチャットボット",
           duration: "2025年12月 - 現在",
           description:
-            "お知らせ・ニュース・方針・マニュアルの配信および従業員フィードバック収集を行う社内向けアプリを単独で新規開発。",
-          techStack: ["TypeScript", "NestJS", "MySQL", "RESTful API", "Svelte"],
+            "お知らせ・ニュース・マニュアル・社内規程の共有、社員の意見箱、社内文書をもとに質問に答えるAIチャットボット（RAG）を持つ社内ポータル。1人でゼロから開発し、400名以上の社員が使っています。",
+          techStack: [
+            "TypeScript",
+            "SvelteKit",
+            "NestJS",
+            "MySQL",
+            "Gemini API",
+            "Tiptap",
+            "LINE WORKS API",
+            "Jest",
+            "PM2",
+            "Xserver",
+          ],
           responsibilities: [
-            "要件定義からデプロイまで一人で担当",
-            "管理者向け：お知らせ・ニュース・方針の作成/編集/公開機能",
-            "従業員向け：コンテンツ閲覧・意見/フィードバック投稿UI",
-            "DBスキーマ設計とバックエンドサービスアーキテクチャの構築",
+            "フロントエンドとバックエンドを1人で開発（要件定義からリリース・運用まで）",
+            "管理者向けのお知らせ・ニュース・マニュアル・社内規程の投稿・管理機能（Tiptapのリッチテキスト）",
+            "意見箱：社員が管理職や社長に意見を送れる（匿名も選べる）",
+            "社内文書をもとに答えるAIチャットボット（Gemini API・RAG）。日本語・ベトナム語・ミャンマー語に対応",
+            "LINE WORKSのBotとWebプッシュでの通知",
+            "SwaggerでAPI仕様書を作成、Jestで単体・結合・E2Eテスト、GitHub ActionsでCI、PM2でデプロイ",
           ],
           extendedDetails: {
             features: [
-              "SvelteKitとTiptapによる動的なリッチテキストコミュニケーションエンジン",
-              "バックエンドでのID除去による安全で匿名の意見(Opinion)・フィードバックループ",
-              "社内ポリシー検索のためのRAG (Retrieval-Augmented Generation) 搭載 AI チャットボットアシスタント",
-              "Passport-JWTによるロールベースのアクセス制御（RBAC）",
-              "XSERVERとPM2によるダウンタイムなしのデプロイメントパイプライン",
+              "Tiptapで作るリッチテキストのお知らせ・ニュース・マニュアル・社内規程",
+              "匿名も選べる意見箱：匿名にすると、読む人には送った人の名前が見えない",
+              "RAGのAIチャットボット：Geminiが関係のある文書を選び、その文書だけをもとに答える",
+              "外国人の社員も多いため、日本語・ベトナム語・ミャンマー語に対応",
+              "LINE WORKSのBot通知（失敗したら再送）とWebプッシュ通知",
             ],
             userRoles: [
               {
-                role: "管理者 / マネージャー",
+                role: "社員",
                 details: [
-                  "リッチテキストでのニュース、お知らせ、方針の作成、編集、公開",
-                  "従業員のユーザーアカウント管理と階層的な役割の割り当て",
-                  "AIチャットボットの利用統計とフィードバックの追跡",
-                  "匿名の従業員フィードバックワークフローの確認と追跡",
+                  "お知らせ・ニュース・マニュアル・社内規程を読む",
+                  "管理職や社長に意見を送る（匿名も選べる）",
+                  "AIチャットボットに社内ルールやマニュアルについて質問する",
                 ],
               },
               {
-                role: "従業員 (ユーザー)",
+                role: "管理者・管理職",
                 details: [
-                  "社内ニュースの閲覧と方針/マニュアルライブラリへのアクセス",
-                  "「匿名」プライバシートグルを備えた意見やフィードバックの送信",
-                  "AIチャットボットと対話し、社内ニュースやマニュアルを検索",
-                  "従業員コードによる安全なログイン",
+                  "お知らせ・ニュース・社内文書の作成・公開",
+                  "ユーザーとカテゴリの管理",
+                  "管理職で共有する受信箱で意見を読む",
+                  "チャットボットの質問トピックの統計（匿名）を見る",
                 ],
               },
             ],
             apiFlows: [
               {
-                title: "コンテンツ公開およびAIチャットボット同期フロー",
+                title: "意見の送信フロー",
                 description:
-                  "管理者がTiptapでコンテンツを作成 → NestJSがサニタイズしてMySQLに保存 → ニュース・ドキュメントがAIチャットボットの検索対象として登録される。",
+                  "社員が意見を書く → 送り先（管理職か社長）と匿名にするかを選ぶ → NestJSがMySQLに保存 → バックグラウンドのジョブが送り先にLINE WORKSで通知（失敗したら約1時間再送）。",
               },
               {
-                title: "安全な匿名フィードバックフロー",
+                title: "AIチャットボット (RAG) フロー",
                 description:
-                  "従業員が匿名フラグ（isAnonymus）付きで意見(Opinion)を送信 → NestJSがJWTユーザーコンテキストを完全に除去 → 内部告発者を保護するため匿名レコードとしてDBに保存。",
-              },
-              {
-                title: "AI チャットボット (RAG) フロー",
-                description:
-                  "ユーザーが質問を入力 → Gemini Routerが過去の会話履歴に基づき関連するドキュメント/ニュースIDを選択 → バックエンドがデータを取得 → Geminiが取得したコンテキストを使用して回答を生成 → トピック統計が記録される。",
+                  "ユーザーが質問する → Geminiが文書のタイトル一覧から関係のある文書・ニュースのIDを選ぶ → バックエンドがMySQLから全文を取得 → Geminiがその文書だけをもとに回答 → 質問のトピックを匿名で記録して統計にする。",
               },
             ],
             techDetails:
-              "NestJS REST APIと通信するSvelteKit SPA。TypeORMで最適化されたMySQLデータベース。Google Geminiを利用したRAG AIチャットボット機能を搭載し、XSERVERにデプロイされPM2で管理されています。",
+              "SvelteKitがBFF（Backend for Frontend）として、NestJSのREST APIとやり取りする構成。データはMySQL（TypeORM）に保存し、リッチテキストはTiptapのJSONで管理。AIチャットボットはベクトルDBを使わず、Google GeminiでRAGを実現。XserverでPM2を使って運用。",
             engineeringChallenges: [
               {
-                title: "AIチャットボットのコンテキストとルーティングの最適化",
+                title: "リッチテキストデータの管理",
                 description:
-                  "Geminiのトークン使用量を最適化し、社内の人事関連のクエリを正確に分類するため、3段階のRAGパイプライン (Router -> Fetch -> Answer) を実装しました。",
+                  "Tiptapで作るJSON/HTMLのデータを、SvelteKitとNestJSの間で安全に管理・サニタイズ・表示する流れを作った。",
               },
               {
-                title: "複雑なリッチテキストデータの処理",
+                title: "ベクトルDBを使わないRAG",
                 description:
-                  "Tiptapによって生成された複雑なJSON/HTMLステートを、SvelteKitフロントエンドとNestJSバックエンド間で管理、サニタイズ、提供するシームレスなフローを設計しました。",
-              },
-              {
-                title: "フィードバックの絶対的な匿名性の保証",
-                description:
-                  "機密性の高い人事報告のための100%の匿名性を確保するため、意見（opinions）テーブルからIDコンテキストを厳格に分離するデータベースとバックエンドロジックを設計しました。",
+                  "まずGeminiに文書のタイトルから必要な文書を選ばせ、その全文だけをもとに答えさせる（Router → Fetch → Answer）。社内文書にもとづいた回答になり、トークンも少なく、ベクトルDBの運用も必要ない。",
               },
             ],
             systemArchitecture: [
               {
                 title: "概要",
                 description:
-                  "SvelteKitフロントエンドとNestJSバックエンドによる2層アーキテクチャ。PM2によって管理されるXSERVER Linux環境でホストされ、Google Gemini AIを統合しています。",
+                  "SvelteKit（フロントエンド）とNestJS（バックエンド）の2層構成。XserverでPM2を使って運用し、AIチャットボットにGoogle Geminiを使用。",
               },
               {
                 title: "フロントエンド (SvelteKit)",
                 description:
-                  "動的なUI生成、リッチテキストブロック編集（Tiptap）、メディアアップロード、およびAIチャットインターフェースを処理します。",
+                  "画面、リッチテキスト編集（Tiptap）、ファイルのアップロード、AIチャットの画面を担当。セッションのトークンはサーバー側のhttpOnly Cookieに保存。",
               },
               {
                 title: "バックエンド (NestJS)",
                 description:
-                  "REST API、TypeORMを介したMySQLトランザクション、およびGemini RAGパイプラインの実行を処理する、PM2でクラスター化されたNode.jsサーバー。",
+                  "PM2で動くNode.jsサーバー。REST API、TypeORMでのMySQLの処理、LINE WORKS通知、GeminiのRAG処理を担当。",
               },
             ],
             images: {
@@ -358,6 +383,35 @@ export const experience = {
                 "https://github.com/KieenVux/MyProfolio/blob/main/internal-app/docs/functional-map.md",
             },
           },
+        },
+      ],
+    },
+    {
+      name: "株式会社 玉吉製作所",
+      role: "ソフトウェアエンジニア",
+      duration: "2025年5月 - 2025年8月",
+      color: "#555555",
+      logo_path: "tamayoshi_logo.png",
+      projects: [
+        {
+          id: "t-next",
+          name: "T-Next — 見積・購買管理システム",
+          duration: "2025年5月 - 2025年8月",
+          description:
+            "見積や購買品目を管理する社内業務システム。チーム規模：4名。",
+          techStack: [
+            "C#",
+            "TypeScript",
+            ".NET",
+            "Angular",
+            "RESTful API",
+            "MSSQL",
+          ],
+          responsibilities: [
+            "見積プロジェクトおよび購買品目管理のためのダッシュボード開発",
+            "配送種別および計測方法に関するCRUD機能の実装",
+            "要件定義・基本設計・詳細設計への参加",
+          ],
         },
       ],
     },
@@ -536,7 +590,7 @@ export const experience = {
         {
           id: "finviet-lending",
           name: "Lending — ローンライフサイクル管理",
-          duration: "2025年1月 - 2025年6月",
+          duration: "2024年10月 - 2025年5月",
           description:
             "借り手審査から融資実行・返済までのローンライフサイクル全体を管理するプラットフォームをゼロから構築。",
           techStack: ["NestJS", "RESTful", "PostgreSQL", "マイクロサービス"],
@@ -696,7 +750,7 @@ export const experience = {
         {
           id: "merritrade",
           name: "Merritrade — トレーディング・トーナメントプラットフォーム",
-          duration: "2022年6月 - 2022年12月",
+          duration: "2022年6月 - 2024年5月",
           description:
             "投資家向けのトレーディングトーナメントプラットフォーム開発。担当：フルスタック（バックエンド70%、フロントエンド20%、DevOps 10%）。",
           techStack: [
@@ -812,7 +866,9 @@ export const experience = {
             "ReactJS",
             "Strapi",
             "NestJS",
-            "MongoDB",
+            "Hasura",
+            "GraphQL",
+            "PostgreSQL",
             "RESTful",
             "AWS",
             "Cognito",
@@ -820,6 +876,7 @@ export const experience = {
             "Docker",
           ],
           responsibilities: [
+            "PostgreSQLで、メイン用（Hasura・NestJS）とStrapi用の2つのDBを設計・構築",
             "プロジェクト全体をゼロから構築",
             "ユーザー機能：苦情投稿・イベント参加・ニュース閲覧",
             "ダッシュボード：苦情/イベント/チーム/ニュースの管理機能",
@@ -921,35 +978,6 @@ export const experience = {
             techDetails:
               "アクセス管理にKeycloakを、高速なGraphQLデータアクセスにHasuraを利用する包括的なHRMシステム。非同期給与送金を円滑にし異常を80%削減するBull Queueを統合した、大幅にリファクタリングされた財務マイクロサービスを特徴としています。",
           },
-        },
-      ],
-    },
-    {
-      name: "株式会社 玉吉製作所",
-      role: "ソフトウェアエンジニア",
-      duration: "2025年6月 - 2025年8月",
-      color: "#555555",
-      logo_path: "tamayoshi_logo.png",
-      projects: [
-        {
-          id: "t-next",
-          name: "T-Next — ローン管理ダッシュボード",
-          duration: "2025年6月 - 2025年8月",
-          description:
-            "借り手審査から返済までのローンライフサイクルを管理するプラットフォーム。チーム規模：4名。",
-          techStack: [
-            "C#",
-            "TypeScript",
-            ".NET",
-            "Angular",
-            "RESTful API",
-            "MSSQL",
-          ],
-          responsibilities: [
-            "見積プロジェクトおよび購買品目管理のためのダッシュボード開発",
-            "配送種別および計測方法に関するCRUD機能の実装",
-            "要件定義・基本設計・詳細設計への参加",
-          ],
         },
       ],
     },

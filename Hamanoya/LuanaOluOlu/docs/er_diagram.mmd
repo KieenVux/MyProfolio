@@ -1,52 +1,100 @@
+%%{init: {'theme': 'neutral'}}%%
 erDiagram
+    users ||--o{ orders : places
+    users ||--o{ cart_items : has
+    users ||--o{ favorites : likes
+    users ||--o{ product_requests : asks
+    users ||--o{ stamp_cards : collects
+    categories ||--o{ products : contains
+    products ||--|{ product_variants : "sold as"
+    product_variants ||--o{ cart_items : "in cart"
+    product_variants ||--o{ order_details : "ordered as"
+    products ||--o{ favorites : "liked"
+    products ||--o{ product_requests : "restock wanted"
+    orders ||--|{ order_details : contains
+    stamp_cards |o--o| orders : "coupon used on"
+
     users {
-        string id PK
-        string line_id UK
-        string email UK
-        string name
-        string role "ADMIN or CUSTOMER"
-        string phone
-        date created_at
+        char id PK
+        varchar line_user_id UK "LINE Login"
+        varchar line_display_name
+        varchar full_name
+        varchar company_name
+        varchar course_number "delivery course"
+        enum role "USER or ADMIN"
+        boolean is_active "approved by admin"
+        varchar legacy_id "ID in the old shop (click)"
     }
     categories {
-        string id PK
-        string name
-        string description
+        char id PK
+        varchar name
+        varchar image_url
+        varchar legacy_id
     }
     products {
-        string id PK
-        string category_id FK
-        string name
-        string description
+        char id PK
+        char category_id FK
+        varchar name
+        enum status "ON_SALE, SOLD_OUT, HIDDEN"
+        boolean is_recommended
+        int sold_quantity
+        text allergy_info
+        json image_urls
+        varchar legacy_id
+    }
+    product_variants {
+        char id PK
+        char product_id FK
+        varchar name
         int price
-        int stock
-        jsonb images
+        int stock_total
+        int stock_remain
+    }
+    cart_items {
+        char id PK
+        char user_id FK
+        char variant_id FK
+        int quantity
+    }
+    favorites {
+        char id PK
+        char user_id FK
+        char product_id FK
+    }
+    product_requests {
+        char id PK
+        char user_id FK
+        char product_id FK
+        int request_count
+        datetime requested_at
     }
     orders {
-        string id PK
-        string user_id FK
+        char id PK
+        varchar order_number UK "YYYYMMDD-NNNNNN"
+        char user_id FK
+        enum status "WAITING to DONE or CANCELLED"
+        enum payment_method "COD or PAYPAY_ON_DELIVERY"
+        int discount_amount
         int total_amount
-        string status "PENDING, PAID, SHIPPED, CANCELLED"
-        string payment_id FK
-        date created_at
+        date desired_date
+        datetime cancel_requested_at
+        varchar idempotency_key UK
+        char stamp_card_id FK
     }
-    order_items {
-        string id PK
-        string order_id FK
-        string product_id FK
+    order_details {
+        char id PK
+        char order_id FK
+        char variant_id FK
+        varchar product_name "snapshot"
+        int unit_price "snapshot"
         int quantity
-        int price_at_purchase
     }
-    payments {
-        string id PK
-        string order_id FK
-        string fincode_transaction_id UK
-        string status "AUTHORIZED, CAPTURED, FAILED"
-        int amount
+    stamp_cards {
+        char id PK
+        char user_id FK
+        enum status "COLLECTING, REWARDED, USED"
+        int migrated_stamps
+        int discount_amount
+        datetime coupon_expires_at
+        char used_order_id FK
     }
-
-    users ||--o{ orders : "places (1:N)"
-    categories ||--o{ products : "contains (1:N)"
-    orders ||--o{ order_items : "has (1:N)"
-    products ||--o{ order_items : "included in (1:N)"
-    orders ||--|| payments : "paid via (1:1)"

@@ -11,10 +11,10 @@ The system's database schema revolves around managing internal users, rich-text 
    - Stores employee and administrator profiles.
    - Handles role-based access control (RBAC).
 
-2. **Opinions (360 Feedback)**
+2. **Opinions (Feedback Box)**
 
-   - Stores anonymous evaluations submitted by employees.
-   - Implements strict data isolation by removing identity contexts during the storage process to ensure 100% anonymity.
+   - Stores opinions sent by employees to managers or the president (`createdBy`, `recipient`).
+   - `isAnonymus` hides the sender from the people who read the opinion; `isSeen` tracks whether it was read.
 
 3. **News & Documents**
 

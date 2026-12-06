@@ -1,63 +1,66 @@
-# Key API & Request Lifecycles
+# Key Request Flows
 
-## 1. LINE SSO Authentication Flow (Storefront)
-Designed to drastically reduce the friction of account creation for new customers.
-
-```mermaid
-sequenceDiagram
-    participant Customer (Storefront)
-    participant NestJS Backend
-    participant LINE OAuth Server
-    participant PostgreSQL DB
-
-    Customer (Storefront)->>LINE OAuth Server: Click "Login with LINE" (Redirect)
-    LINE OAuth Server-->>Customer (Storefront): Returns Auth Code
-    Customer (Storefront)->>NestJS Backend: POST /auth/line (Auth Code)
-    NestJS Backend->>LINE OAuth Server: Exchange Code for Access Token
-    LINE OAuth Server-->>NestJS Backend: Access Token + User Profile
-    NestJS Backend->>PostgreSQL DB: Upsert User by line_id
-    PostgreSQL DB-->>NestJS Backend: User ID
-    NestJS Backend-->>Customer (Storefront): Return JWT Session Token
-```
-
-## 2. Checkout & Fincode Payment Webhook Flow (Storefront)
-Ensures payments are securely captured without blocking the main application thread, utilizing asynchronous webhooks.
+## 1. LINE Login and Account Approval
 
 ```mermaid
 sequenceDiagram
-    participant Customer (Storefront)
-    participant NestJS Backend
-    participant Fincode API
-    participant PostgreSQL DB
+    participant C as Customer (browser)
+    participant FE as SvelteKit
+    participant BE as NestJS
+    participant L as LINE Login
+    participant DB as MariaDB
 
-    Customer (Storefront)->>NestJS Backend: POST /orders (Cart Data)
-    NestJS Backend->>PostgreSQL DB: Create Order (Status: PENDING)
-    NestJS Backend->>Fincode API: Create Payment Intent
-    Fincode API-->>NestJS Backend: Return Checkout URL
-    NestJS Backend-->>Customer (Storefront): Redirect to Fincode URL
-    Customer (Storefront)->>Fincode API: Enters Credit Card Details
-    Fincode API-->>Customer (Storefront): Payment Success (Redirect to Thank You page)
-    
-    %% Asynchronous Webhook
-    Fincode API-)NestJS Backend: Async Webhook (Payment Captured)
-    NestJS Backend->>PostgreSQL DB: Update Order (Status: PAID) & Deduct Stock
+    C->>FE: Open the shop
+    FE->>BE: GET /api/auth/me (cookie)
+    BE-->>FE: not logged in
+    FE-->>C: /login
+    C->>BE: /api/auth/line
+    BE-->>C: redirect to LINE
+    C->>L: Log in, allow
+    L-->>BE: callback with code
+    BE->>L: exchange code, get profile
+    BE->>DB: find or create user by line_user_id
+    BE-->>C: set httpOnly customer_session, back to the shop
+    FE-->>C: /register (first login) or /pending (not approved yet)
+    Note over BE: When an admin approves the account,<br/>the customer gets a LINE message.
 ```
 
-## 3. Order Fulfillment Flow (Admin Portal)
-The operational flow for store managers to process and ship orders, keeping the customer informed via LINE.
+## 2. Checkout (one transaction)
 
 ```mermaid
 sequenceDiagram
-    participant Admin (Portal)
-    participant NestJS Backend
-    participant PostgreSQL DB
-    participant LINE Messaging API
+    participant C as Customer
+    participant BE as NestJS CheckoutService
+    participant DB as MariaDB
+    participant L as LINE Messaging
 
-    Admin (Portal)->>NestJS Backend: GET /orders?status=PAID
-    NestJS Backend-->>Admin (Portal): List of pending shipments
-    Admin (Portal)->>NestJS Backend: PATCH /orders/:id/status (SHIPPED)
-    NestJS Backend->>PostgreSQL DB: Update Status
-    NestJS Backend->>LINE Messaging API: Push Message ("Your order has shipped!")
-    LINE Messaging API-->>NestJS Backend: OK
-    NestJS Backend-->>Admin (Portal): 200 OK
+    C->>BE: POST /api/orders (idempotency key)
+    BE->>DB: order with this key exists? → return it
+    BE->>DB: BEGIN, lock the cart lines
+    BE->>DB: UPDATE variant SET stock_remain = stock_remain - qty WHERE stock_remain >= qty
+    Note over BE,DB: If one line fails, ROLLBACK everything
+    BE->>DB: INSERT order + order_details (snapshots)
+    BE->>DB: claim coupon: UPDATE stamp_card ... WHERE used_order_id IS NULL
+    BE->>DB: DELETE cart lines, COMMIT
+    BE-->>C: order number
+    BE--)L: message to the customer and admins (not awaited)
 ```
+
+- A double tap or a lost response is safe: the second request finds the same order (unique key) or an empty cart, and gets the first order back.
+- A random order number can collide with one from the same day; the service retries with a new number.
+
+## 3. Order Status and Stamps
+
+1. Admin moves an order `WAITING → CONFIRMED → DELIVERING → DONE` in the admin panel.
+2. When it becomes `DONE`, the stamp goes on the customer's `COLLECTING` card, in the same transaction.
+3. When the card has enough valid stamps, it becomes a coupon (`REWARDED`), and the customer is told by LINE.
+
+## 4. Cancel Request
+
+1. The customer asks to cancel (only while the order is still early in the flow).
+2. The admins get a LINE message.
+3. An admin cancels the order (stock goes back) or refuses the request; the customer gets a LINE message either way.
+
+## 5. Data Migration from the Old Shop
+
+CSV export of the old shop → `npm run import:users | import:categories | import:products | import:orders` → rows are loaded into a staging table and checked (required values, unique IDs) → saved with `legacy_id`. Rows that were already imported are refused, so nothing is imported twice.

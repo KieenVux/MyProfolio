@@ -1,72 +1,55 @@
 # System Architecture
 
-## High-Level Architecture Diagram
+## Overview
 
 ```mermaid
 graph TD
-    %% Clients
-    subgraph Clients["Frontend Applications"]
-        Storefront["Customer Storefront (HTML/JS)"]
-        AdminPortal["Admin Portal (HTML/JS)"]
+    subgraph Clients["Browsers (PWA)"]
+        Shop["Customer shop"]
+        Admin["Admin panel"]
     end
 
-    %% AWS Cloud
-    subgraph AWS["AWS Cloud Environment"]
-        Route53["Route 53 (DNS)"]
-        S3["S3 Bucket (Static Assets)"]
-        
-        subgraph VPC["VPC"]
-            ALB["Application Load Balancer"]
-            EC2["EC2 Instance (Docker)"]
-            
-            subgraph EC2_Container["Docker Containers"]
-                NestJS["NestJS REST API"]
-            end
-        end
-        
-        RDS[(Amazon RDS - PostgreSQL)]
+    subgraph Xserver["Xserver (Business plan)"]
+        Apache["Apache reverse proxy (.htaccess)"]
+        FE["luana-fe: SvelteKit (adapter-node), PM2 :3201"]
+        BE["luana-be: NestJS REST API, PM2 :3200"]
+        DB[("MariaDB (MySQL)")]
+        Uploads["Uploaded images (outside public_html)"]
     end
 
-    %% External
-    subgraph ThirdParty["External Services"]
-        LineAPI["LINE API (Auth & Messaging)"]
-        Fincode["Fincode API (Payments)"]
-    end
+    LINE["LINE Platform: Login + Messaging API"]
 
-    %% Connections
-    Storefront -->|HTTPS| Route53
-    AdminPortal -->|HTTPS| Route53
-    Route53 -->|Static| S3
-    Route53 -->|API Traffic| ALB
-    ALB --> EC2
-    EC2 --> NestJS
-    
-    NestJS -->|Read/Write| RDS
-    
-    %% Third Party Connections
-    Storefront -->|OAuth Redirect| LineAPI
-    NestJS -->|Token Exchange| LineAPI
-    NestJS -->|Order Receipt| LineAPI
-    
-    Storefront -->|Payment Intent| Fincode
-    Fincode -->|Async Webhook| NestJS
+    Shop --> Apache
+    Admin --> Apache
+    Apache -- "/api/*, /uploads/*" --> BE
+    Apache -- "everything else" --> FE
+    FE -- "server-side calls with the session cookie" --> BE
+    BE --> DB
+    BE --> Uploads
+    BE <--> LINE
 ```
 
-## Technology Stack Breakdown
+## Frontend: SvelteKit (luana_fe)
 
-### 1. Dual-Frontend Strategy
-- **Customer Storefront**: Optimized for mobile and desktop conversions. Handles product browsing, cart state, and triggers LINE SSO and Fincode checkouts.
-- **Admin Portal**: A secure internal dashboard for store owners to manage inventory (`products`, `categories`), fulfill `orders`, and track customer data.
-- **Cross-Origin Resource Sharing (CORS)**: The NestJS backend is configured to accept requests securely from both distinct frontend domains.
+- One SvelteKit 2 / Svelte 5 app holds both the customer shop and the admin panel (`/admin`).
+- Page data is loaded on the server (`+page.server.ts`), which forwards the customer's cookie to the backend, so the browser never holds a token in JavaScript.
+- Small actions (favorite, cart buttons, restock request) go through a `/proxy/*` route with an allowlist; forms (profile, checkout) are form actions.
+- `hooks.server.ts` checks the session on every page load and sends the customer to `/login`, `/register` or `/pending` when needed.
 
-### 2. Backend Core: NestJS & PostgreSQL
-- **Framework**: NestJS (TypeScript) acting as the single source of truth for both frontends.
-- **Database**: PostgreSQL hosted on Amazon RDS for robust relational data integrity, essential for E-commerce ledgers.
+## Backend: NestJS (luana_be)
 
-### 3. Third-Party Integrations
-- **LINE API**: Dual-purpose integration used for seamless Single Sign-On (SSO) to bypass tedious registration forms, and for sending automated order confirmation messages via LINE Messaging API.
-- **Fincode API**: Handles secure credit card processing. The backend listens for asynchronous webhooks from Fincode to safely transition order statuses without risking double-charges or race conditions.
+- Modules: `auth` (LINE Login, admin login with a rate limiter), `user`, `category`, `product`, `cart`, `favorite`, `order`, `stamp-card`, `line-message`.
+- TypeORM with MariaDB, versioned migrations, Swagger for the API.
+- Sessions are httpOnly cookies (`customer_session` for customers, a separate one for admins).
+- CLI scripts (`import:users`, `import:products`, `import:orders`, …) import the CSV exports of the old shop; imported rows keep their old ID in `legacy_id`.
 
-### 4. DevOps: AWS CI/CD
-- **Containerization**: The NestJS application is packaged via Docker.
-- **Automated Pipeline**: GitHub Actions triggers AWS CodeBuild, pushes images to Amazon ECR, and CodePipeline orchestrates the rolling deployment to the EC2 instances.
+## Deployment
+
+- Both apps run on the same Xserver account, each as a PM2 process behind Apache.
+- `deploy/update.sh`: `git pull` → `npm ci` → `npm run build` → `pm2 startOrReload`.
+- Database migrations run before the new code goes live.
+
+## Testing
+
+- Jest unit tests, integration tests and e2e tests (auth, LINE login, admin, catalog filters).
+- Database tests run against a real MariaDB in Testcontainers.

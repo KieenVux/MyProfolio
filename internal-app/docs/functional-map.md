@@ -10,9 +10,9 @@ The Internal App acts as a centralized portal for both top-down communication (P
 
 Employees interact with an AI Assistant powered by Google Gemini. Utilizing a Retrieval-Augmented Generation (RAG) pipeline, the chatbot searches the internal Document and News databases to provide accurate, context-aware answers to complex HR policies and operational manuals.
 
-### 2. 360-Degree Feedback (Opinions)
+### 2. Feedback Box (Opinions)
 
-A dedicated module where peers and managers can submit evaluations. The core functional requirement of this module is absolute anonymity, achieved through backend anonymization engines before records reach the database.
+Employees send opinions to managers or the president. They can choose to post anonymously: the sender's name is then hidden from the people who read the opinion. Recipients get a LINE WORKS message.
 
 ### 3. HR Content Management
 

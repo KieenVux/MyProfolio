@@ -1,31 +1,40 @@
+%%{init: {'theme': 'neutral'}}%%
 mindmap
-  root((LuanaOluOlu E-Commerce))
-    Customer Storefront (Web App 1)
-      Product Catalog
-        Browse Categories
-        Search & Filter Products
-        View Product Details & Images
-      Shopping Cart & Checkout
-        Manage Cart Items
-        Calculate Totals & Shipping
-        Fincode Credit Card Payment
-      Authentication & Account
-        LINE SSO Login
-        View Order History
-        Receive LINE Order Receipts
-    Admin Portal (Web App 2)
-      Inventory Management
-        CRUD Products
-        Manage Categories
-        Stock Level Tracking
-      Order Management
-        View PENDING Orders
-        Process Fincode Captures
-        Update Status to SHIPPED
-        Trigger Shipping Notifications
-      User Management
-        View Customer Profiles
-        Assign Admin Roles
-      System Operations
-        Monitor Webhooks
-        AWS CI/CD Pipeline Dashboard
+  root((Luana'olu'olu EC Shop))
+    Customer Shop
+      LINE Login
+        Profile registration
+        Wait for admin approval
+      Catalog
+        Categories and search
+        Recommended items
+        Variants and stock
+      Favorites and restock requests
+      Cart and checkout
+        Desired delivery date
+        Cash or PayPay on delivery
+      My orders
+        Order history
+        Cancel request
+      Stamp card
+        Coupon discount
+    Admin Panel
+      Products and categories
+        Variants and stock
+        Image upload
+      Customers
+        Approve accounts
+        Delivery course number
+      Orders
+        Status WAITING to DONE
+        Change delivery date
+        Handle cancel requests
+      Restock requests
+    LINE Messages
+      To customers
+        Approved, ordered, delivered
+      To admins
+        New customer, new order
+    Data migration
+      CSV import from old shop
+      Customers, products, orders
